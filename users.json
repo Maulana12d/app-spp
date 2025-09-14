@@ -1,0 +1,20 @@
+[
+  {
+    "name": "salisyaping",
+    "username": "salis",
+    "password": "salisyaping",
+    "role": "student"
+  },
+  {
+    "name": "sugeng",
+    "username": "sugeng1",
+    "password": "sugeng1",
+    "role": "admin"
+  },
+  {
+    "name": "Firman",
+    "username": "iping",
+    "password": "firman1",
+    "role": "admin"
+  }
+]

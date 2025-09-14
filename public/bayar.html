@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transaksi Pembayaran</title>
+  <link rel="stylesheet" href="bayar.css">
+</head>
+<body>
+  <div class="sidebar">
+    <h2>WEB PEMBAYARAN SPP</h2>
+    <ul>
+      <li><a href="#">Dashboard</a></li>
+      <li><a href="#">Transaksi Pembayaran</a></li>
+      <li><a href="panel.html">Laporan</a></li>
+    </ul>
+  </div>
+
+  <div class="content">
+    <header>
+      <h1>TRANSAKSI</h1>
+      <p>Dashboard / Transaksi</p>
+      <div class="admin-info">salis, Anda adalah siswa</div>
+    </header>
+
+    <main>
+      <div class="card">
+        <h2>TRANSAKSI PEMBAYARAN</h2>
+        <form>
+          <label>ID Petugas</label>
+          <input type="text" placeholder="id petugas">
+
+          <label>NISN</label>
+          <input type="text" placeholder="nisn">
+
+          <label>Tanggal Bayar</label>
+          <input type="date">
+
+          <label>Bulan Bayar</label>
+          <select>
+            <option>--pilih bulan--</option>
+            <option>Januari</option>
+            <option>Februari</option>
+            <option>Maret</option>
+            <option>April</option>
+            <option>Mei</option>
+            <option>Juni</option>
+            <option>Juli</option>
+            <option>Agustus</option>
+            <option>September</option>
+            <option>Oktober</option>
+            <option>November</option>
+            <option>Desember</option>
+          </select>
+
+          <label>Tahun Bayar</label>
+          <select>
+            <option>--pilih tahun--</option>
+            <option>2023</option>
+            <option>2024</option>
+            <option>2025</option>
+          </select>
+
+          <label>ID SPP</label>
+          <input type="text" placeholder="id spp">
+
+          <label>Jumlah</label>
+          <input type="number" placeholder="jumlah bayar">
+
+          <button type="submit">Bayar</button>
+        </form>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

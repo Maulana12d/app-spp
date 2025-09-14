@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Data Pengguna</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <h2>WEB PEMBAYARAN SPP</h2>
+      <ul>
+        <li><i class="fa fa-fire"></i> Dashboard</li>
+        <li class="title">DATA</li>
+        <li><i class="fa fa-database"></i> Data SPP</li>
+        <li><i class="fa fa-database"></i> Data Kelas</li>
+        <li class="title">PERSONAL</li>
+        <li><i class="fa fa-user-tie"></i> Petugas</li>
+        <li><i class="fa fa-users"></i> Siswa</li>
+        <li class="title">FITUR</li>
+        <li><i class="fa fa-credit-card"></i> Transaksi Pembayaran</li>
+        <li><i class="fa fa-book"></i> Laporan</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+      <header class="header">
+        <h1>DATA PENGGUNA</h1>
+        <div class="user-info">
+          <i class="fa fa-user-circle"></i>
+          <span>Halo admin1 Anda adalah admin</span>
+        </div>
+      </header>
+
+      <section class="breadcrumb">
+        <span>Dashboard / Data pengguna</span>
+      </section>
+
+      <section class="content">
+        <div class="content-header">
+          <h3>LIST PENGGUNA</h3>
+          <button class="btn-add" id="btnOpenAdd"><i class="fa fa-plus"></i></button>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>NO</th>
+              <th>USERNAME</th>
+              <th>PASSWORD</th>
+              <th>NAMA PENGGUNA</th>
+              <th>LEVEL</th>
+              <th>ACTION</th>
+            </tr>
+          </thead>
+          <tbody id="userTable">
+            <tr>
+              <td>1</td>
+              <td>admin1</td>
+              <td>admin</td>
+              <td>April</td>
+              <td>admin</td>
+              <td>
+                <button class="btn-edit" onclick="openEdit('admin1','admin','April','admin')"><i class="fa fa-pen"></i></button>
+                <button class="btn-delete"><i class="fa fa-trash"></i></button>
+              </td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>petugas1</td>
+              <td>petugas</td>
+              <td>Lia</td>
+              <td>petugas</td>
+              <td>
+                <button class="btn-edit" onclick="openEdit('petugas1','petugas','Lia','petugas')"><i class="fa fa-pen"></i></button>
+                <button class="btn-delete"><i class="fa fa-trash"></i></button>
+              </td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td>2020112233</td>
+              <td>ramdan</td>
+              <td>Ramdan</td>
+              <td>siswa</td>
+              <td>
+                <button class="btn-edit" onclick="openEdit('2020112233','ramdan','Ramdan','siswa')"><i class="fa fa-pen"></i></button>
+                <button class="btn-delete"><i class="fa fa-trash"></i></button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal Tambah/Edit -->
+  <div class="modal" id="modalForm">
+    <div class="modal-content">
+      <span class="close" id="btnClose">&times;</span>
+      <h2 id="modalTitle">Tambah Pengguna</h2>
+      <form id="userForm">
+        <label>Username</label>
+        <input type="text" id="username" required>
+        
+        <label>Password</label>
+        <input type="text" id="password" required>
+        
+        <label>Nama Pengguna</label>
+        <input type="text" id="nama" required>
+        
+        <label>Level</label>
+        <select id="level" required>
+          <option value="admin">Admin</option>
+          <option value="petugas">Petugas</option>
+          <option value="siswa">Siswa</option>
+        </select>
+        
+        <button type="submit" class="btn-submit">Simpan</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

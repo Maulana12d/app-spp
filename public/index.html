@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login & Registrasi - Aplikasi Pembayaran Sekolah</title>
+  <!-- Tambahkan sebelum </body> -->
+<script src="main.js"></script>
+  <style>
+    body {
+      margin: 0; font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #2d89ef, #1b5cb8);
+      display: flex; justify-content: center; align-items: center; height: 100vh;
+    }
+    .container {
+      background: #fff; padding: 2rem; border-radius: 12px;
+      width: 350px; box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      text-align: center;
+    }
+    h2 { margin-bottom: 1rem; color: #333; }
+    input, select {
+      width: 100%; padding: 0.7rem; margin: 0.5rem 0;
+      border: 1px solid #ccc; border-radius: 6px;
+    }
+    button {
+      width: 100%; padding: 0.7rem;
+      background: #2d89ef; color: white; border: none;
+      border-radius: 6px; cursor: pointer; font-weight: bold;
+    }
+    button:hover { background: #1b5cb8; }
+    .toggle {
+      margin-top: 1rem; font-size: 0.9rem; color: #555; cursor: pointer;
+    }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div id="loading" style="display:none;position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(255,255,255,0.7);z-index:9999;justify-content:center;align-items:center;">
+  <div>Loading...</div>
+</div>
+  <div class="container">
+    
+    <div id="loginBox">
+      <h2>Login</h2>
+      <input type="text" id="loginUsername" placeholder="Username">
+      <input type="password" id="loginPassword" placeholder="Password">
+      <select id="loginRole">
+        <option value="student">Siswa</option>
+        <option value="admin">Admin</option>
+      </select>
+      <button onclick="login()">Masuk</button>
+      <div class="toggle" onclick="toggleForm()">Belum punya akun? Registrasi</div>
+    </div>
+
+    <!-- Registrasi -->
+    <div id="registerBox" class="hidden">
+      <h2>Registrasi</h2>
+      <input type="text" id="regName" placeholder="Nama Lengkap">
+      <input type="text" id="regUsername" placeholder="Username">
+      <input type="password" id="regPassword" placeholder="Password">
+      <select id="regRole">
+        <option value="student">Siswa</option>
+        <option value="admin">Admin</option>
+      </select>
+      <button onclick="register()">Daftar</button>
+      <div class="toggle" onclick="toggleForm()">Sudah punya akun? Login</div>
+    </div>
+  </div>
+
+  <script>
+  function toggleForm(){
+    document.getElementById('loginBox').classList.toggle('hidden');
+    document.getElementById('registerBox').classList.toggle('hidden');
+  }
+
+  async function login(){
+    const username=document.getElementById('loginUsername').value;
+    const password=document.getElementById('loginPassword').value;
+    const role=document.getElementById('loginRole').value;
+
+    const res = await fetch('/api/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username, password, role })
+    });
+
+    const data = await res.json();
+    if(res.ok){
+      alert(data.message + " | Selamat datang " + data.user.name);
+      if(role === 'admin') window.location.href = '/admin.html';
+      else window.location.href = '/siswa.html';
+    } else {
+      alert(data.message);
+    }
+  }
+
+  async function register(){
+    const name=document.getElementById('regName').value;
+    const username=document.getElementById('regUsername').value;
+    const password=document.getElementById('regPassword').value;
+    const role=document.getElementById('regRole').value;
+
+    const res = await fetch('/api/register', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name, username, password, role })
+    });
+
+    const data = await res.json();
+    if(res.ok){
+      alert(data.message);
+      toggleForm();
+    } else {
+      alert(data.message);
+    }
+  }
+</script>
+<script>
+  function toggleForm(){
+    document.getElementById('loginBox').classList.toggle('hidden');
+    document.getElementById('registerBox').classList.toggle('hidden');
+  }
+
+  async function login(){
+    const username=document.getElementById('loginUsername').value;
+    const password=document.getElementById('loginPassword').value;
+    const role=document.getElementById('loginRole').value;
+
+    const res = await fetch('/api/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username, password, role })
+    });
+    
+
+    const data = await res.json();
+    if(res.ok){
+      alert(data.message + " | Selamat datang " + data.user.name);
+      if(role === 'admin') window.location.href = '/admin.html';
+      else window.location.href = '/siswa.html';
+    } else {
+      alert(data.message);
+    }
+  }
+
+  async function register(){
+    const name=document.getElementById('regName').value;
+    const username=document.getElementById('regUsername').value;
+    const password=document.getElementById('regPassword').value;
+    const role=document.getElementById('regRole').value;
+
+    const res = await fetch('/api/register', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name, username, password, role })
+    });
+
+    const data = await res.json();
+    if(res.ok){
+      alert(data.message);
+      toggleForm();
+    } else {
+      alert(data.message);
+    }
+  }
+</script>
+
+
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laporan - Web Pembayaran SPP</title>
+  <link rel="stylesheet" href="panel.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <h2>WEB PEMBAYARAN SPP</h2>
+      <ul class="menu">
+        <li><a href="#">📊 Dashboard</a></li>
+        <p>DATA</p>
+        <li><a href="#">📑 DATA SPP</a></li>
+        <li><a href="#">📚 DATA KELAS</a></li>
+        <p>PERSONAL</p>
+        <li><a href="#">👨‍💼 PETUGAS</a></li>
+        <li><a href="#">👨‍🎓 SISWA</a></li>
+        <p>FITUR</p>
+        <li><a href="#">💳 TRANSAKSI PEMBAYARAN</a></li>
+        <li><a href="#">📃 LAPORAN</a></li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+      <header class="header">
+        <h1>LAPORAN</h1>
+        <div class="user-info">
+          <span>Halo admin1 | Anda adalah admin ⌄</span>
+        </div>
+      </header>
+
+      <section class="content">
+        <div class="card">
+          <h2>LAPORAN TRANSAKSI</h2>
+          <form>
+            <label for="dari">Dari Tanggal</label>
+            <input type="date" id="dari" name="dari">
+
+            <label for="sampai">Sampai Tanggal</label>
+            <input type="date" id="sampai" name="sampai">
+
+            <button type="submit">Ekspor ke Word</button>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
